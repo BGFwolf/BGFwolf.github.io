@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar oven | Federico Lobo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&family=Michroma&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Federico Lobo</a>
+  <nav aria-label="Main"><a href="../index.html" aria-current="page">Engineering</a><a href="../music.html">Music</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a></nav>
+</div></header>
+
+<main>
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#work">Design projects</a></p>
+    <h1>Solar oven</h1>
+    <p class="lede">A solar oven built to reach 300&nbsp;°F on sunlight alone. In outdoor testing it reached 216&nbsp;°F in about 37 minutes.</p>
+    <dl class="facts">
+      <div><dt>Course</dt><dd>GEEN 1400</dd></div>
+      <div><dt>Team</dt><dd>5 people</dd></div>
+      <div><dt>When</dt><dd>Fall 2026</dd></div>
+      <div><dt>My role</dt><dd>Testing lead, design</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <div class="figs fit">
+      <figure style="--ar:1.33">
+        <img src="../assets/solar-oven.jpg" alt="The finished solar oven: a box with four foil-lined reflector panels around a dark cooking chamber">
+        <figcaption>The finished oven.</figcaption>
+      </figure>
+      <figure style="--ar:0.855">
+        <img src="../assets/solar-oven-test.jpg" alt="The oven testing outdoors on campus, with the probe display reading 216 °F">
+        <figcaption>Outdoor test. The probe display reads 216&nbsp;°F against the 300&nbsp;°F target.</figcaption>
+      </figure>
+    </div>
+
+    <article class="prose">
+      <h2>The problem and who it was for</h2>
+      <p>The brief was to design and build a solar oven that keeps its interior above 300&nbsp;°F on sunlight alone, with no fuel or electricity.</p>
+      <p>The oven was designed for a family of four, so it had to cook enough food to feed all of them. The budget was capped at $25 per person.</p>
+
+      <h2>The design</h2>
+      <p>We started with four concepts and scored them in a weighted decision matrix across six criteria: safety, cost, materials, size, ease of handling food, and function. Function carried the most weight, because an oven that can't reach temperature fails the brief however cheap or safe it is.</p>
+      <ul class="concepts">
+        <li>Metal box focused by a magnifying glass</li>
+        <li>Mirror dome</li>
+        <li>Hot tray under a box</li>
+        <li class="win">Insulated cardboard box with a glass top (selected)</li>
+      </ul>
+      <p>The build adds four foil-lined reflector panels around the opening to direct extra sunlight into the box. The dark base absorbs that light, and the enclosed chamber slows the heat on its way back out, so the temperature keeps climbing until the heat lost matches the heat coming in.</p>
+
+      <h2>Results</h2>
+      <p>In outdoor testing the probe temperature rose from about 75&nbsp;°F to a peak of 216&nbsp;°F after about 37 minutes, with most of the gain in the first few minutes. It did not reach the 300&nbsp;°F target during the test, and it was still climbing slowly when the test ended.</p>
+      <p>Cloud cover during testing prevented me from determining the oven's equilibrium temperature, so the data can't show how close it would have come to 300&nbsp;°F in steady sun.</p>
+      <figure class="chart">
+        <img src="../assets/solar-oven-temperature.png" alt="Line chart of probe temperature over time, rising from about 75 °F to 216 °F over 37 minutes">
+        <figcaption>Probe temperature over the test.</figcaption>
+      </figure>
+
+      <h2>My contributions</h2>
+      <ul>
+        <li>Led testing for Team 3, including the outdoor temperature test behind the results above.</li>
+        <li>Contributed to the oven's design alongside the rest of the team.</li>
+      </ul>
+      <p>Skills I used: test planning and execution, temperature data collection, and design.</p>
+
+      <h2>What I learned</h2>
+      <p>The biggest lesson from the solar oven was that you don't need to know everything before you start. I learned the most by building, testing and adjusting as we went, and I came away convinced that learning by doing is the most effective way to grow as an engineer.</p>
+
+      <p class="next"><a href="../index.html#work">Back to all projects</a></p>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Federico Lobo, CU Boulder Aerospace Engineering</p>
+  <ul><li><a href="../about.html">About</a></li><li><a href="../resume.html">Résumé</a></li></ul>
+</div></footer>
+</body>
+</html>

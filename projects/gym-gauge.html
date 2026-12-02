@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WV Gym Gauge | Federico Lobo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&family=Michroma&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Federico Lobo</a>
+  <nav aria-label="Main"><a href="../index.html" aria-current="page">Engineering</a><a href="../music.html">Music</a><a href="../about.html">About</a><a href="../resume.html">Résumé</a></nav>
+</div></header>
+
+<main>
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="../index.html#work">Design projects</a></p>
+    <h1>The WV Gym Gauge</h1>
+    <p class="lede">A door-mounted sensor system that counts people walking in and out of the Williams Village gym and posts the live occupancy to a website.</p>
+    <dl class="facts">
+      <div><dt>Course</dt><dd>GEEN 1400</dd></div>
+      <div><dt>Team</dt><dd>5 people</dd></div>
+      <div><dt>When</dt><dd>Fall 2026</dd></div>
+      <div><dt>My role</dt><dd>Casing design</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap">
+    <div class="figs">
+      <figure>
+        <img src="../assets/gym-gauge-housing.jpg" alt="Render of the 3D-printed PCB and battery housing, an open box with internal dividing walls">
+        <figcaption>The PCB and battery housing, rendered from its print file.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/gym-gauge-prototype.jpg" alt="Early prototype with sensors wired onto a cardboard test rig">
+        <figcaption>Early prototype: sensors mounted on a cardboard test rig.</figcaption>
+      </figure>
+    </div>
+
+    <article class="prose">
+      <h2>The problem and who it was for</h2>
+      <p>The Williams Village gym is often crowded, and students don't know how busy it is until they get there. Our team set out to publish the gym's occupancy as live data so students can plan around the crowds.</p>
+      <p>The design serves two groups. Students who use the WV rec center can check occupancy before walking over, skip wasted trips and work out when more equipment is free. Gym staff get a record of the busiest days and times to guide staffing, equipment and hours.</p>
+      <p>Our critical design requirements:</p>
+      <ul class="reqs">
+        <li>Show live occupancy on an easy-to-use website</li>
+        <li>Count individuals and groups reliably, without stopping</li>
+        <li>Publish trends for the busiest times of day and week</li>
+        <li>Stay under $375, including parts and assembly</li>
+        <li>Stay compact and out of the way of the doors</li>
+        <li>Run and reset itself each day with no one stepping in</li>
+      </ul>
+
+      <h2>The design</h2>
+      <p>The Gym Gauge mounts on the gym's steel door frame with magnets. Two infrared break-beam sensors sit 6 inches apart, and whichever beam breaks first tells the system whether someone is walking in or out. An 8×8 time-of-flight (ToF) sensor compares each live frame against an empty-doorway baseline, which lets it separate people walking through together.</p>
+      <p>An ESP32-S3 microcontroller keeps both counts. When they disagree, the ToF count wins. The final number goes over Wi-Fi to a Google Firebase database, which feeds a live webpage.</p>
+      <figure class="chart">
+        <img src="../assets/gym-gauge-logic.jpg" alt="Flowchart: break-beam pair to direction logic to beam count, and ToF sensor to presence logic to ToF count; both counts are compared, the final count goes over Wi-Fi to Firebase and the live webpage">
+        <figcaption>System logic: two independent counts, compared before upload.</figcaption>
+      </figure>
+      <p style="margin-top:1.4em">The electronics sit on the team's custom 72 × 72&nbsp;mm circuit board. It carries the ESP32-S3 development board, a 4-pin and two 3-pin JST connectors for the sensors, an 8-pin header and four resistors, with all of its traces routed on a single layer.</p>
+      <figure class="chart" style="max-width:560px">
+        <img src="../assets/gym-gauge-pcb.jpg" alt="Circuit board layout: ESP32-S3 footprint along the bottom, three JST connectors and four resistors along the top, an 8-pin header, and copper traces between them">
+        <figcaption>Circuit board layout, rendered from the team's PCB file.</figcaption>
+      </figure>
+      <p style="margin-top:1.4em">Power comes from a wall outlet, with a 10&nbsp;Ah backup battery. At the system's maximum draw of 540&nbsp;mA, the battery covers about 18 hours. 3D-printed casings hold every component, hide the wiring and give the unit a solid surface to mount against the door frame.</p>
+      <table class="parts">
+        <caption>Main components at the critical design review</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col" class="num">Cost</th></tr></thead>
+        <tbody>
+          <tr><td>ESP32 microcontrollers (2)</td><td class="num">$18.86</td></tr>
+          <tr><td>8×8 ToF sensor</td><td class="num">$24.33</td></tr>
+          <tr><td>Break-beam sensors</td><td class="num">$44.31</td></tr>
+          <tr><td>10 Ah battery</td><td class="num">$29.95</td></tr>
+          <tr><td>Power control board</td><td class="num">$19.95</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total, against a $375 budget</td><td class="num">$137.40</td></tr></tfoot>
+      </table>
+
+      <h2>Results</h2>
+      <p>The Gym Gauge performed as intended at the Design Expo.</p>
+
+      <h2>My contributions</h2>
+      <p>I worked on the design of all the casings that bring the electronics and sensors together into a single unit, with a teammate helping on parts of the CAD.</p>
+      <ul>
+        <li>Modeled the housings in CAD to fit the ESP32, the break-beam and ToF sensors, and their wiring.</li>
+        <li>Designed them around the team's compact-and-sleek requirement: the casings hide the wiring, stay out of the way of the opening doors, and give the system a solid surface to mount to the door frame.</li>
+        <li>The main PCB and battery housing prints as three parts: an 84 × 84 × 48&nbsp;mm box with internal walls that split it into compartments for the battery and the circuit board, a lid with four mounting tabs, and a cross-braced insert plate. Cutouts in the walls leave room for cables and connectors.</li>
+        <li>Took the ToF sensor mount, a 32 × 46 × 18&nbsp;mm part with four standoffs, through two print iterations. The hardest challenge was fitting the battery and PCB in alongside it so the whole unit still worked with the door.</li>
+      </ul>
+      <div class="figs">
+        <figure>
+          <img src="../assets/gym-gauge-housing-parts.jpg" alt="Render of the three housing parts laid out for printing: box, lid with four tabs, and cross-braced plate">
+          <figcaption>The housing's three printed parts: box, lid and insert plate.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/gym-gauge-tof-mount.jpg" alt="Render of the ToF sensor mount: a rounded plate with four holes on four standoffs">
+          <figcaption>The ToF sensor mount.</figcaption>
+        </figure>
+      </div>
+      <div class="gallery">
+        <img src="../assets/gym-gauge-casing-2.jpg" alt="CAD model of a casing with four mounting bosses">
+        <img src="../assets/gym-gauge-casing-3.jpg" alt="CAD model of a long L-shaped casing arm">
+        <img src="../assets/gym-gauge-casing-4.jpg" alt="CAD model of a casing arm ending in a perforated block">
+      </div>
+      <p class="meta" style="margin-top:8px">More casing CAD from the design review.</p>
+      <p>Skills I used: CAD modeling in Onshape, design for 3D printing, and packaging electronics into a mountable enclosure.</p>
+
+      <h2>What I learned</h2>
+      <p>My biggest growth on this project was in teamwork, in CAD, and in the discipline to work through tedious technical problems. Getting the battery, PCB and sensors to fit together in a casing that worked with the door took patience and a second print of the ToF mount, and I came out of it a much more confident CAD designer.</p>
+
+      <p class="next"><a href="../index.html#work">Back to all projects</a></p>
+    </article>
+  </div>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Federico Lobo, CU Boulder Aerospace Engineering</p>
+  <ul><li><a href="../about.html">About</a></li><li><a href="../resume.html">Résumé</a></li></ul>
+</div></footer>
+</body>
+</html>

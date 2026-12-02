@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federico Lobo | Portfolio</title>
+<meta name="description" content="Federico Lobo, aerospace engineering student at CU Boulder: design project portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&family=Michroma&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html">Federico Lobo</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Engineering</a><a href="music.html">Music</a><a href="about.html">About</a><a href="resume.html">Résumé</a></nav>
+</div></header>
+
+<main>
+<section class="hero">
+  <svg class="sky" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="c1" gradientUnits="userSpaceOnUse" x1="1520" y1="40" x2="940" y2="250"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+      <linearGradient id="c2" gradientUnits="userSpaceOnUse" x1="1540" y1="230" x2="1100" y2="420"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient>
+      <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="haze" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="34"/></filter>
+    </defs>
+    <g filter="url(#haze)" fill="#fff">
+      <ellipse cx="180" cy="705" rx="430" ry="90" opacity=".75"/>
+      <ellipse cx="760" cy="740" rx="540" ry="80" opacity=".6"/>
+      <ellipse cx="1320" cy="690" rx="380" ry="100" opacity=".7"/>
+      <ellipse cx="1210" cy="120" rx="170" ry="26" opacity=".22"/>
+    </g>
+    <path class="trail" pathLength="1" d="M1520 40L940 250" stroke="url(#c1)" stroke-width="14" filter="url(#soft)" opacity=".45"/>
+    <path class="trail" pathLength="1" d="M1520 40L940 250" stroke="url(#c1)" stroke-width="2.6"/>
+    <path class="trail" pathLength="1" d="M1522 49L942 259" stroke="url(#c1)" stroke-width="2.6"/>
+    <path class="trail t2" pathLength="1" d="M1540 230L1100 420" stroke="url(#c2)" stroke-width="12" filter="url(#soft)" opacity=".4"/>
+    <path class="trail t2" pathLength="1" d="M1540 230L1100 420" stroke="url(#c2)" stroke-width="2.2"/>
+    <path class="trail t2" pathLength="1" d="M1542 238L1102 428" stroke="url(#c2)" stroke-width="2.2"/>
+  </svg>
+  <div class="wrap hero-grid">
+    <div>
+    <h1>Federico Lobo</h1>
+    <p class="lede role"><span>Aerospace Engineering Major</span><span>Physics Minor</span><span>University of Colorado Boulder</span></p>
+    <div class="cta"><a class="btn light" href="#work">See my projects</a><a class="textlink" href="music.html">or listen to my music</a></div>
+    </div>
+    <img class="hero-photo" src="assets/headshot.jpg" alt="Portrait of Federico Lobo">
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>Design projects</h2>
+
+    <div class="projects">
+    <a class="proj" href="projects/gym-gauge.html">
+      <div class="thumb logo"><img src="assets/gym-gauge-logo.svg" alt="WV Gym Gauge logo"></div>
+      <div>
+        <p class="meta">GEEN 1400 team project, Fall 2026</p>
+        <h3>The WV Gym Gauge</h3>
+        <p>A door-mounted counter that tracks people entering and leaving the Williams Village gym and posts live occupancy online. I worked on the design of the casings that hold its electronics and sensors.</p>
+      </div>
+    </a>
+
+    <a class="proj" href="projects/solar-oven.html">
+      <div class="thumb photo"><img src="assets/solar-oven.jpg" alt="The finished solar oven with foil-lined reflector panels"></div>
+      <div>
+        <p class="meta">GEEN 1400 team project, Fall 2026</p>
+        <h3>Solar oven</h3>
+        <p>A reflector-panel solar oven, picked from four concepts with a weighted decision matrix. I led testing; outdoors it reached 216&nbsp;°F in about 37 minutes.</p>
+      </div>
+    </a>
+    <div class="coming">
+      <p>More projects will be added here each semester.</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p>Federico Lobo, CU Boulder Aerospace Engineering</p>
+  <ul>
+    <li><a href="mailto:fede.lobo@colorado.edu">fede.lobo@colorado.edu</a></li>
+    <li><a href="https://www.linkedin.com/in/federico-lobo-40969542b">LinkedIn</a></li>
+    <li><a href="resume.html">Résumé</a></li>
+  </ul>
+</div></footer>
+</body>
+</html>
